@@ -1,0 +1,44 @@
+{
+  "N743": {
+    "N": 743,
+    "dim": 1486,
+    "max_tan_grad_f64": 7.2070752839286385e-12,
+    "smallest_8_evals": [
+      -1.195146e-11,
+      -5.034575e-12,
+      -7.598981e-13,
+      1.392224,
+      3.620151,
+      5.26934,
+      5.458519,
+      5.810178
+    ],
+    "largest_eval": 4457.964,
+    "n_negative_lt_minus1e6": 0,
+    "n_zero_rotational_abs_lt_1e6": 3,
+    "min_internal_positive_eval": 1.392224353957327,
+    "strict_local_minimum": true,
+    "points_dat_vs_angles_dat_max_err": 1.847782628577248e-15
+  },
+  "N777": {
+    "N": 777,
+    "dim": 1554,
+    "max_tan_grad_f64": 9.21126785979385e-12,
+    "smallest_8_evals": [
+      -1.410191e-11,
+      -2.470495e-12,
+      4.370702e-12,
+      4.037501,
+      4.50665,
+      5.493201,
+      5.821647,
+      5.852947
+    ],
+    "largest_eval": 4757.315,
+    "n_negative_lt_minus1e6": 0,
+    "n_zero_rotational_abs_lt_1e6": 3,
+    "min_internal_positive_eval": 4.037500760954004,
+    "strict_local_minimum": true,
+    "points_dat_vs_angles_dat_max_err": 5.45789126355288e-15
+  }
+}

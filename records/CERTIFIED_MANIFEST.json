@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-11-29T19:27:29",
+  "author": "Hanyu Wang",
+  "reference_database": "Cambridge University Wales Group Riesz Energy Database (s=1), updated 2026-11-22",
+  "dps": 50,
+  "certified_count": 2,
+  "rejected_count": 0,
+  "certified_records": [
+    {
+      "N": 743,
+      "certified_world_record": true,
+      "strict_iv_beat_cambridge_dat": true,
+      "strict_beat_all_tables": true,
+      "delta_E_certified": -0.09636439155599,
+      "delta_E_certified_str": "-0.09636439155599",
+      "cambridge_20261122_table_E": 264837.5858504,
+      "cambridge_classic_table_E": null,
+      "wayne_deeter_table_E": null,
+      "cambridge_mp": {
+        "N": 743,
+        "dps": 50,
+        "energy_float": 264837.5858503621,
+        "energy_str": "264837.585850362061",
+        "iv_energy_lo": "264837.58585036206098",
+        "iv_energy_hi": "264837.58585036206098",
+        "iv_energy_hi_float": 264837.5858503621,
+        "iv_width": 6.575452913997772e-41,
+        "max_input_norm_err": 1.958331213384507e-16,
+        "max_tangent_grad": 1.5801686439591028e-06,
+        "min_pairwise_dist": 0.12548269383863683,
+        "stationary_1e9": false
+      },
+      "ours_mp": {
+        "N": 743,
+        "dps": 50,
+        "energy_float": 264837.4894859705,
+        "energy_str": "264837.489485970505",
+        "iv_energy_lo": "264837.48948597050499",
+        "iv_energy_hi": "264837.48948597050499",
+        "iv_energy_hi_float": 264837.4894859705,
+        "iv_width": 6.575382849074555e-41,
+        "max_input_norm_err": 2.1637862144565836e-16,
+        "max_tangent_grad": 7.202555573720657e-12,
+        "min_pairwise_dist": 0.12556494256106546,
+        "stationary_1e9": true
+      },
+      "cambridge_voronoi": {
+        "available": true,
+        "degree_histogram": {
+          "5": 26,
+          "6": 703,
+          "7": 14
+        },
+        "euler_defect_sum_must_be_12": 12
+      },
+      "ours_voronoi": {
+        "available": true,
+        "degree_histogram": {
+          "5": 25,
+          "6": 705,
+          "7": 13
+        },
+        "euler_defect_sum_must_be_12": 12
+      },
+      "cambridge_symmetry": {
+        "center_of_mass_norm": 6.701266849563495e-07,
+        "cov_eigenvalues": [
+          0.33331207,
+          0.33333323,
+          0.33335471
+        ],
+        "inversion_max_dist": 0.08045888371238318,
+        "has_inversion_Ci": false
+      },
+      "ours_symmetry": {
+        "center_of_mass_norm": 3.886748571050321e-07,
+        "cov_eigenvalues": [
+          0.33331234,
+          0.33334212,
+          0.33334554
+        ],
+        "inversion_max_dist": 0.07895645091425323,
+        "has_inversion_Ci": false
+      },
+      "certify_elapsed_s": 23.06
+    },
+    {
+      "N": 777,
+      "certified_world_record": true,
+      "strict_iv_beat_cambridge_dat": true,
+      "strict_beat_all_tables": true,
+      "delta_E_certified": -0.13257103878951,
+      "delta_E_certified_str": "-0.13257103878951",
+      "cambridge_20261122_table_E": 289900.808243,
+      "cambridge_classic_table_E": null,
+      "wayne_deeter_table_E": null,
+      "cambridge_mp": {
+        "N": 777,
+        "dps": 50,
+        "energy_float": 289900.8082429849,
+        "energy_str": "289900.808242984853",
+        "iv_energy_lo": "289900.80824298485287",
+        "iv_energy_hi": "289900.80824298485287",
+        "iv_energy_hi_float": 289900.8082429849,
+        "iv_width": 8.394898840077114e-41,
+        "max_input_norm_err": 1.7951383825281579e-16,
+        "max_tangent_grad": 7.252566979603239e-08,
+        "min_pairwise_dist": 0.12273382382111372,
+        "stationary_1e9": false
+      },
+      "ours_mp": {
+        "N": 777,
+        "dps": 50,
+        "energy_float": 289900.6756719461,
+        "energy_str": "289900.675671946063",
+        "iv_energy_lo": "289900.67567194606336",
+        "iv_energy_hi": "289900.67567194606336",
+        "iv_energy_hi_float": 289900.6756719461,
+        "iv_width": 8.394898840077114e-41,
+        "max_input_norm_err": 2.1723756009556902e-16,
+        "max_tangent_grad": 9.147424712779147e-12,
+        "min_pairwise_dist": 0.12245669009300905,
+        "stationary_1e9": true
+      },
+      "cambridge_voronoi": {
+        "available": true,
+        "degree_histogram": {
+          "5": 24,
+          "6": 741,
+          "7": 12
+        },
+        "euler_defect_sum_must_be_12": 12
+      },
+      "ours_voronoi": {
+        "available": true,
+        "degree_histogram": {
+          "5": 24,
+          "6": 741,
+          "7": 12
+        },
+        "euler_defect_sum_must_be_12": 12
+      },
+      "cambridge_symmetry": {
+        "center_of_mass_norm": 6.70117897524077e-07,
+        "cov_eigenvalues": [
+          0.33329772,
+          0.33334335,
+          0.33335894
+        ],
+        "inversion_max_dist": 0.07814569757011415,
+        "has_inversion_Ci": false
+      },
+      "ours_symmetry": {
+        "center_of_mass_norm": 1.1366097558865994e-07,
+        "cov_eigenvalues": [
+          0.33328656,
+          0.33335209,
+          0.33336135
+        ],
+        "inversion_max_dist": 0.07732188564614775,
+        "has_inversion_Ci": false
+      },
+      "certify_elapsed_s": 25.49
+    }
+  ],
+  "rejected_candidates": []
+}

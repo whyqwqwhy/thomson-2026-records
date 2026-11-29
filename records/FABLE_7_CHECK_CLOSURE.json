@@ -1,0 +1,80 @@
+{
+  "deeter_N534_independent_check": {
+    "N": 534,
+    "table_energy": 135762.8145401,
+    "independent_fsum_energy": 135762.81454013247,
+    "confirms_deeter_supersedes_cambridge_s1": true
+  },
+  "N777_C2_subspace_check": {
+    "unconstrained_C2_hausdorff_err": 8.196755065123612e-12,
+    "pole_alignment_dist": 4.044057012621755e-12,
+    "orig_fsum_E": 289900.675671946,
+    "exact_C2_projected_fsum_E": 289900.675671946,
+    "exact_C2_reoptimized_fsum_E": 289900.6756719461,
+    "delta_exact_C2_vs_unconstrained": 5.820766091346741e-11
+  },
+  "on_disk_artifacts": {
+    "N743": {
+      "points_file": "thomson_N743_s1_points.dat",
+      "points_sha256": "825e983dd49a66737599aaae5232ef4a007d4ac8b2d45d6ef5f2e3cfa8132605",
+      "points_independent_fsum_E": 264837.48948597047,
+      "points_exact_mp50": {
+        "mp_energy_str": "264837.48948597050499",
+        "iv_lo": "264837.48948597050499",
+        "iv_hi": "264837.48948597050499",
+        "iv_width": 6.57510258938169e-41
+      },
+      "angles_file": "thomson_N743_s1_angles.dat",
+      "angles_sha256": "f2257c9a9db7471cf590ae200d7765842296697c57df512af76f01a88a112465",
+      "angles_independent_fsum_E": 264837.4894859705,
+      "angles_exact_mp50": {
+        "mp_energy_str": "264837.48948597050499",
+        "iv_lo": "264837.48948597050499",
+        "iv_hi": "264837.48948597050499",
+        "iv_width": 6.574962459535258e-41
+      },
+      "angles_vs_points_E_diff": 5.820766091346741e-11,
+      "voronoi_1e9_perturbation_stability": {
+        "base_histogram": {
+          "5": 25,
+          "6": 705,
+          "7": 13
+        },
+        "trials": 5,
+        "eps": 1e-09,
+        "all_identical": true
+      }
+    },
+    "N777": {
+      "points_file": "thomson_N777_s1_points.dat",
+      "points_sha256": "19ce419931a41d1456ee4b3d97d66d1f954fabd5ac8fe1d2a30b04f265f9a1f2",
+      "points_independent_fsum_E": 289900.675671946,
+      "points_exact_mp50": {
+        "mp_energy_str": "289900.67567194606336",
+        "iv_lo": "289900.67567194606336",
+        "iv_hi": "289900.67567194606336",
+        "iv_width": 8.394688645307465e-41
+      },
+      "angles_file": "thomson_N777_s1_angles.dat",
+      "angles_sha256": "bf5516bd23b20b0a26cf2e12a5d0cf667e5a8443c339aed8b15c6905943f14d2",
+      "angles_independent_fsum_E": 289900.6756719461,
+      "angles_exact_mp50": {
+        "mp_energy_str": "289900.67567194606336",
+        "iv_lo": "289900.67567194606336",
+        "iv_hi": "289900.67567194606336",
+        "iv_width": 8.394548515461033e-41
+      },
+      "angles_vs_points_E_diff": 5.820766091346741e-11,
+      "voronoi_1e9_perturbation_stability": {
+        "base_histogram": {
+          "5": 24,
+          "6": 741,
+          "7": 12
+        },
+        "trials": 5,
+        "eps": 1e-09,
+        "all_identical": true
+      }
+    }
+  }
+}
