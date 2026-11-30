@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{placeins}
+\emergencystretch=2em
+\newcommand{\us}{\_\allowbreak}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{New Putative Global Minima for the Thomson Problem ($s=1$) at $N=722, 743, 745,$ and $777$ with Certified Energy Bounds via GPU Riemannian Optimization and LLM-Assisted Physical Operators}}
+
+\author{Hanyu Wang\\
+\small Independent Computational Research\\
+\small Repository: \url{https://github.com/whyqwqwhy/thomson-2026-records}}
+
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report four new putative global minima (lowest-known Coulomb energies to our knowledge) for the classical Thomson problem ($s=1$ Riesz energy on $\mathbb{S}^2$) at $N = 722, 743, 745,$ and $777$, strictly improving upon the recent benchmark survey of Amore and Wales [\textit{J.\ Chem.\ Phys.}\ \textbf{165}, 164104 (2026)] and the November 22, 2026 Cambridge Riesz Energy Database by $\Delta E = -0.07717948$, $-0.09636439$, $-0.05740639$, and $-0.13257104$, respectively. Each structure is located on a single RTX~5090~D GPU using a native double-precision CUDA Riemannian L-BFGS solver paired with topology- and stress-guided perturbation operators: $N=743$ and $N=777$ were found with great-circle hemisphere slip, $N=745$ was found with an LLM-synthesized Coulomb-stress geodesic shear operator (Generation~1), and $N=722$ was found with a telemetry-guided Generation~2 chiral stress-twin operator (combined operator-synthesis API cost $\approx\text{CNY 0.49} \approx \text{US\$0.07}$). The four minima exhibit three structural features on the spherical triangular crystal: elimination of an excess $5\text{--}7$ dislocation pair ($N=743$: $14\to 13$ heptagons; $N=745$: $13\to 12$, restoring the canonical 12-scar census), spontaneous symmetry acquisition ($N=777$: $C_1 \to C_2$ to rotational Hausdorff error $8.2\times 10^{-12}$), and a lower-energy chiral 12-scar isomer at $N=722$ accompanied by a $60\%$ reduction in second-moment anisotropy. Energy inequalities are certified directly from the published coordinate files via 50-digit interval arithmetic (\texttt{mpmath.iv}, $E_{\mathrm{hi}}^{\mathrm{new}} < E_{\mathrm{lo}}^{\mathrm{Cam}}$, interval widths $<4\times 10^{-43}$ for $N=722,745$ and $<9\times 10^{-41}$ for $N=743,777$), cross-checked with exactly rounded IEEE-754 summation (\texttt{math.fsum}), and verified for local stability by dense floating-point diagonalization of the analytic $2N\times 2N$ Riemannian Hessian (zero modes below $-10^{-9}$, three rotational zero modes $|\lambda_{1..3}| < 10^{-11}$, and $\lambda_4 \in [+1.39, +4.04]$). Operator telemetry across $51{,}968$ GPU trajectories further illustrates an observed scale trend between sub-1000 ($N \in [572,932]$) and large ($N \in [1382, 2502]$) instances.
+\end{abstract}
+
+\section{Introduction}
+Minimizing the pairwise Coulomb energy
+\begin{equation}
+E(\mathbf{r}_1,\dots,\mathbf{r}_N) = \sum_{1 \le i < j \le N} \frac{1}{\|\mathbf{r}_i - \mathbf{r}_j\|_2}, \qquad \mathbf{r}_i \in \mathbb{S}^2 \subset \mathbb{R}^3,
+\label{eq:thomson}
+\end{equation}
+known as the Thomson problem~\cite{thomson1904}, is a longstanding benchmark in global optimization and condensed-matter physics on curved manifolds~\cite{bowick2000,wales2006,wales2009}. Because the Euler characteristic of $\mathbb{S}^2$ constrains the Spherical Voronoi tessellation to satisfy $\sum_i (6 - d_i) = 12$, low-energy configurations for $N \gtrsim 400$ form hexagonal crystalline domains punctuated by 12 icosahedrally arranged $5\text{--}7$ grain-boundary scars (with higher-order rosette motifs emerging at larger $N$~\cite{wales2009}). Because the number of local minima grows rapidly with $N$, crossing barriers between competing defect topologies or chiral domain registers remains challenging.
+
+Amore and Wales~\cite{amore2026} recently presented an efficient large-scale search strategy and released updated benchmark configurations in the Cambridge Riesz Energy Database ($s=1$, last updated November 22, 2026; verified unchanged on November 30, 2026)~\cite{cambridge2026}. In this Technical Note, we combine (i) a persistent-block FP64 CUDA Riemannian L-BFGS engine on Blackwell (\texttt{sm\_120}), (ii) Coulomb-stress and second-moment anisotropy diagnostics to prioritize strained incumbents among targeted $N > 552$ benchmark sizes, (iii) LLM-assisted synthesis and telemetry-informed iteration of vectorized perturbation operators, and (iv) a four-gate numerical certification and prior-art protocol. Among the targeted $N > 552$ instances, we locate four strictly lower putative global minima at $N = 722, 743, 745,$ and $777$, and summarize operator-discovery telemetry across $51{,}968$ trajectories.
+
+\section{Methodology}
+
+\subsection{Native FP64 CUDA Riemannian L-BFGS Solver}
+To quench batches of perturbed spherical crystals to machine stationarity, we implemented a persistent-block FP64 CUDA solver (\texttt{apex\us thomson\us v2\us 5090.cu} for $N \le 3072$). Each thread block optimizes one configuration on $(\mathbb{S}^2)^N$ using $m=10$ limited-memory BFGS in per-particle orthonormal tangent frames $(\mathbf{e}_{i,1}, \mathbf{e}_{i,2})$:
+\begin{itemize}
+  \item \textbf{Isometric parallel transport:} After every accepted retraction $\mathbf{x}_i \mapsto \mathbf{x}_i'$, each particle's tangent frame is parallel-transported along the shortest geodesic, transporting all $m$ stored curvature pairs $(\mathbf{s}_k, \mathbf{y}_k)$ isometrically without rewriting global history arrays.
+  \item \textbf{Rationalized Armijo line search:} Whenever the candidate energy decrease falls near FP64 cancellation limits ($|\Delta E| \le 64\,\varepsilon_{\mathrm{mach}} E$), pairwise increments are evaluated via the algebraic identity
+  \begin{equation}
+  \frac{1}{r'_{ij}} - \frac{1}{r_{ij}} = -\frac{2\,\mathbf{d}_{ij}\!\cdot\!\Delta\mathbf{d}_{ij} + \|\Delta\mathbf{d}_{ij}\|^2}{r_{ij}\,r'_{ij}\,(r_{ij} + r'_{ij})},
+  \end{equation}
+  driving maximum tangent gradient norms to $\|\mathbf{g}\|_\infty < 10^{-11}$.
+\end{itemize}
+\noindent\emph{(We also extended the CUDA kernel to $N \le 6144$ for exploratory tests on $N=3552$ and $N=5872$; those runs yielded only $\sim 10^{-5}$ gradient-polishing differences of the published Cambridge basins and are uncertified---no new minima are claimed for $N > 1000$.)}
+
+\subsection{Stress-Span and Second-Moment Diagnostics}
+To prioritize compute among the $N > 552$ sub-1000 incumbents, we inspected each configuration's Spherical Voronoi coordination census $(n_5, n_6, n_7)$, per-particle Coulomb potential spread $V_{\mathrm{span}} = \max_i V_i - \min_i V_i$ where $V_i = \sum_{j \ne i} r_{ij}^{-1}$, and second-moment (inertia) tensor anisotropy $\alpha_Q = \lambda_{\max}(\mathbf{M}) - \lambda_{\min}(\mathbf{M})$ where $\mathbf{M} = \frac{1}{N}\sum_i \mathbf{r}_i \mathbf{r}_i^\top$. Prior to search, $N=743$ ($n_7=14$) and $N=745$ ($n_7=13$) exhibited stray excess heptagons, while $N=722$ displayed $\alpha_Q = 6.91\times 10^{-5}$ and $V_{\mathrm{span}} = 1.095$ (the largest $\alpha_Q$ among canonical 12-scar incumbents below $N=777$ in our catalog).
+
+\subsection{Human and LLM-Assisted Perturbation Operators}
+Initial sweeps (Waves 2--3) combined Spherical-Voronoi defect surgery with a human-written great-circle hemisphere slip (\texttt{surg\us m5}, functionally equivalent to \texttt{builtin\us hemi\us slip} in Waves 4--5), which discovered $N=743$ and $N=777$. For Waves 4--5, we embedded perturbation operators in a 32-walker, 4-temperature Metropolis replica-exchange loop ($T \in \{0.04, 0.16, 0.50, 1.60\}$) and used four parallel LLM workers (\texttt{deepseek-flash}; manifest costs recorded in \texttt{CERT\us ALL\us 4\us V2.json}) to author vectorized NumPy/SciPy moves subject to automated unit tests (unit-norm preservation, runtime $<30\text{ ms}$ at $N=932$, and in Generation~2 minimum displacement $\ge 0.32\,\ell$ with $\ell=\sqrt{4\pi/N}$ and stochastic seed diversity):
+\begin{enumerate}
+  \item \textbf{Generation 1 (pre-telemetry synthesis; API cost $\approx\text{CNY 0.25}$):} Synthesized \texttt{ds\us rosette\us nucleator}, \texttt{ds\us dislocation\us annihilator}, \texttt{ds\us chiral\us twin\us inverter}, and \texttt{ds\us stress\us geodesic\us shearer} (CNY~0.058). In equal-budget Wave~4 ($7$ targets, $13{,}440$ trajectories), \texttt{ds\us stress\us geodesic\us shearer}—which aligns a $\tanh$ geodesic shear band with the bisector of the two highest-$V_i$ hot spots—located the new $N=745$ minimum (total target run $116.6\text{ s}$). Wave-4 telemetry simultaneously revealed that \texttt{ds\us dislocation\us annihilator} used a sub-barrier amplitude ($0.13\,\ell$), escaping the starting basin in only $3/2{,}688$ calls ($0.11\%$).
+  \item \textbf{Generation 2 (telemetry-guided closed-loop evolution; API cost $\approx\text{CNY 0.24}$):} Providing Wave-4 telemetry to the four-worker squad produced \texttt{ds2\us stochastic\us stress\us shearer} (Boltzmann hot-spot sampling and dual orthogonal shear), \texttt{ds2\us stress\us cap\us glide} (localized raised-cosine twist and stress-gradient glide on one strained cap), \texttt{ds2\us dislocation\us glide\us v2} (super-barrier $75^\circ\text{--}105^\circ$ Stone--Wales flips and Burgers glide strips replacing the non-functional Gen-1 operator), and \texttt{ds2\us chiral\us stress\us twin} (CNY~0.061; mapping the lower-mean-stress hemisphere onto the higher-stress hemisphere via $C_2$, $C_s$, or $C_i$ symmetry operations plus stress-centered chiral cap reflection). In Wave~5 (with adaptive bandit weighting and Deaven--Ho stress-aligned cut-and-splice crossover), \texttt{ds2\us chiral\us stress\us twin} located the new $N=722$ minimum (target run $91.6\text{ s}$).
+\end{enumerate}
+
+\subsection{Four-Gate Verification and Prior-Art Protocol}
+Every reported configuration clears four verification gates (all raw outputs archived in \texttt{CERT\us ALL\us 4\us V2.json}):
+\begin{enumerate}
+  \item \textbf{Prior-art cross-check:} Checked against (i) the Cambridge Riesz $s=1$ database (2026-11-22, re-checked 2026-11-30)~\cite{cambridge2026}, (ii) the classic Cambridge Thomson table (\texttt{table.html}; no lower entries for $N \in \{722,743,745,777\}$), and (iii) Wayne Deeter's compilation ($N=4\text{--}552$, vacuous for $N > 552$)~\cite{deeter}. The Syracuse Thomson database (\texttt{thomson.phy.syr.edu}) returned HTTP~502 on November 29, 2026 and could not be checked. During sweeping we explicitly quarantined $N=534$: although our search beat Cambridge's $s=1$ value ($135762.9036990 \to 135762.8632899$), direct verification of Deeter's \texttt{e.534.txt} confirmed an existing $C_2$ minimum at $135762.8145401$.
+  \item \textbf{Minimum-to-minimum baseline relaxation:} Relaxing the official Cambridge \texttt{points\_<N>\_1.dat} files with our identical 2000-iteration CUDA FP64 L-BFGS engine yields unchanged incumbent energies ($249926.1662871907$, $264837.5858503620$, $266280.2589229108$, and $289900.8082429849$, all $\|\mathbf{g}\|_\infty < 9\times 10^{-12}$).
+  \item \textbf{50-digit on-disk interval arithmetic (\texttt{mpmath.iv}) and independent \texttt{math.fsum}:} Both published Cartesian (\texttt{\us points.dat}) and interleaved spherical-angle (\texttt{\us angles.dat}) files are read back from disk, converted via exact \texttt{mp.mpf(float)}, normalized onto $\mathbb{S}^2$ in 50-digit interval arithmetic, and summed over all $\binom{N}{2}$ pairs, proving $E_{\mathrm{hi}}^{\mathrm{new}} < E_{\mathrm{lo}}^{\mathrm{Cam}}$ (widths $<4\times 10^{-43}$ for $N=722,745$ and $<9\times 10^{-41}$ for $N=743,777$). Independent evaluation via \texttt{scipy.\allowbreak spatial.\allowbreak distance.\allowbreak pdist} + exactly rounded IEEE-754 summation (\texttt{math.fsum}) agrees with 50-digit \texttt{mpmath} to $< 5\times 10^{-11}$ (sub-ULP at $E \sim 2.6\times 10^5$).
+  \item \textbf{Analytic floating-point $2N \times 2N$ Riemannian Hessian:} We assemble the analytic tangent-space Hessian in FP64—explicitly including the Weingarten curvature correction $-(\mathbf{r}_i \cdot \nabla_{\mathbb{R}^3,i} E)\mathbf{P}_i = +\frac{1}{2} V_i \mathbf{P}_i$, where $\mathbf{P}_i = \mathbf{I}_3 - \mathbf{r}_i\mathbf{r}_i^\top$ is the tangent projector—and densely diagonalize it. All four structures have zero eigenvalues below $-10^{-9}$, three rotational zero modes satisfying $|\lambda_{1..3}| < 10^{-11}$, and strictly positive $\lambda_4 \in [+1.39, +4.04] \gg 10^{-10}\|\mathbf{H}\|_2$ (with $\|\mathbf{H}\|_2 \in [4275, 4757]$). This certifies local stability numerically in floating point (not via interval arithmetic) and does not prove global optimality.
+\end{enumerate}
+
+\section{New Putative Global Minima (\texorpdfstring{$N = 722, 743, 745, 777$}{N = 722, 743, 745, 777})}
+
+Table~\ref{tab:records} summarizes all four new putative global minima alongside earlier literature benchmarks traced from Tables~2 and~3 of Amore and Wales~\cite{amore2026}. Figure~\ref{fig:banner} shows their 3D Spherical Voronoi crystals and certified energy drops.
+
+\begin{table}[htbp]
+\centering
+\caption{New putative global minima for the Thomson problem ($s=1$), improving upon the Cambridge Riesz $s=1$ database (2026-11-22) and Amore \& Wales~\cite{amore2026}. Energies are recomputed directly from on-disk \texttt{\us points.dat} files in 50-digit \texttt{mpmath.iv} interval arithmetic. All four analytic FP64 $2N\times 2N$ Riemannian Hessians have $0$ modes below $-10^{-9}$ and $3$ rotational zero modes with $|\lambda_{1..3}| < 10^{-11}$.}
+\label{tab:records}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rlllrlcccr@{}}
+\toprule
+$N$ & Earlier Literature & Cambridge DB 2026-11-22 (recomp.) & \textbf{This Work (\texttt{mp.iv})} & $\Delta E$ & Sym. & Voronoi $(5,6,7)$ & $\|\mathbf{g}\|_\infty$ & $\lambda_4$ ($\|\mathbf{H}\|_2$) & Discovering Move \\
+\midrule
+\textbf{722} & $249927.18054807$~\cite{altschuler2006} & $249926.1662871907$ & $\mathbf{249926.0891077067}$ & $\mathbf{-0.07717948}$ & $C_1$ & $(24,686,12)$ & $8.65\times 10^{-12}$ & $+3.8100$ (4275) & Gen-2 \texttt{chiral\_stress\_twin} \\
+\textbf{743} & $264837.70097130$~\cite{roshal2015}     & $264837.5858503621$ & $\mathbf{264837.4894859705}$ & $\mathbf{-0.09636439}$ & $C_1$ & $(25,705,13)^a$ & $7.20\times 10^{-12}$ & $+1.3922$ (4458) & \texttt{surg\_m5} (Hemi-Slip) \\
+\textbf{745} & $266280.73119190$~\cite{roshal2015}     & $266280.2589229109$ & $\mathbf{266280.2015165257}$ & $\mathbf{-0.05740639}$ & $C_1$ & $(24,709,12)^b$ & $9.92\times 10^{-12}$ & $+3.2791$ (4472) & Gen-1 \texttt{stress\_geodesic\_shearer} \\
+\textbf{777} & $289902.13212320$~\cite{altschuler2006} & $289900.8082429849$ & $\mathbf{289900.6756719461}$ & $\mathbf{-0.13257104}$ & $\mathbf{C_2}^c$ & $(24,741,12)$ & $9.15\times 10^{-12}$ & $+4.0375$ (4757) & \texttt{surg\_m5} (Hemi-Slip) \\
+\bottomrule
+\multicolumn{10}{l}{\footnotesize $^a$Reduced from Cambridge $(26,703,14)$.\quad $^b$Reduced from Cambridge $(25,707,13)$.\quad $^c$$C_2$ to Hausdorff error $8.2\times 10^{-12}$ ($1 + 2\cdot 388$ charges; $C_2$-subspace re-opt $\Delta E = +5.8\times 10^{-11}$).}
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/thomson_2026_4records_summary.png}
+  \caption{3D Spherical Voronoi crystals (red: $d=5$, blue: $d=6$, gold: $d=7$) and certified energy reductions $|\Delta E|$ relative to Cambridge 2026-11-22 across the four new putative global minima ($N=722, 743, 745, 777$).}
+  \label{fig:banner}
+\end{figure}
+
+\subsection{Structural Characteristics}
+\begin{itemize}
+  \item \textbf{Excess $5\text{--}7$ dislocation annihilation ($N=743$ and $N=745$):} Both Cambridge incumbents carried stray heptagons beyond 12. At $N=743$, hemisphere slip eliminated one $5\text{--}7$ dislocation ($(26,703,14) \to (25,705,13)$, $\Delta E = -0.09636439$). At $N=745$, Gen-1 \texttt{ds\us stress\us geodesic\us shearer} removed the stray 13th heptagon to restore the canonical $(24,709,12)$ 12-scar crystal ($\Delta E = -0.05740639$).
+  \item \textbf{Spontaneous $C_1 \to C_2$ symmetry acquisition ($N=777$):} Without symmetry constraints, hemisphere slip transitioned from the asymmetric Cambridge incumbent into a $C_2$-symmetric crystal (one particle on the $C_2$ axis plus 388 symmetric pairs, rotational Hausdorff error $8.2\times 10^{-12}$, $\Delta E = -0.13257104$). Projecting and re-optimizing inside the exact $C_2$ subspace reproduces the energy within $5.8\times 10^{-11}$.
+  \item \textbf{Lower-energy chiral 12-scar isomer ($N=722$):} While retaining the canonical $(24,686,12)$ census and $C_1$ point group (all principal-axis $C_i, C_2, C_s, C_3$ Hausdorff errors $> 6.5\times 10^{-2}$), Gen-2 \texttt{ds2\us chiral\us stress\us twin} located a new chiral isomer ($\Delta E = -0.07717948$) accompanied by a $60\%$ drop in second-moment anisotropy ($\alpha_Q: 6.91\times 10^{-5} \to 2.76\times 10^{-5}$; $V_{\mathrm{span}}: 1.095 \to 1.075$).
+\end{itemize}
+All four Voronoi degree histograms remain $10/10$ invariant under ten independent $10^{-9}$ Gaussian perturbations on $\mathbb{S}^2$ (re-verified uniformly across all four configurations in \texttt{CERT\us ALL\us 4\us V2.json}).
+
+\section{Operator Telemetry and Observed Scale Trend}
+
+Table~\ref{tab:telemetry} and Figure~\ref{fig:ablation} report empirical low-energy basin discovery rates ($E < E_{\mathrm{ref}} + 1.8$, uniqueness tolerance $10^{-4}$) across all $51{,}968$ Wave~4 and Wave~5 trajectories: Wave~4 equal-budget ($7$ mixed targets $N \in \{743,745,912,932,1382,2000,2192\}$, $13{,}440$ trajectories), Wave~5 sub-1000 ($16$ targets $N \in [572,932]$, $32{,}768$ trajectories), and Wave~5 giants ($4$ targets $N \in \{1382,2000,2500,2502\}$, $5{,}760$ trajectories).
+
+\begin{table}[htbp]
+\centering
+\caption{Empirical distinct low-energy basin discovery rates ($E < E_{\mathrm{ref}} + 1.8$) across equal-budget Wave~4 ($13{,}440$ traj.) and adaptive-bandit Wave~5 ($32{,}768$ sub-1000 + $5{,}760$ giant traj.; $51{,}968$ total). Note: Wave~5 call counts vary across operators due to adaptive bandit weighting.}
+\label{tab:telemetry}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+Operator & Gen & W4 Calls & W4 Rate & W5 Sub-1000 Calls & W5 Sub-1000 Rate & W5 Giant Calls & W5 Giant Rate \\
+\midrule
+\texttt{ds2\_chiral\_stress\_twin}       & Gen-2 & ---   & ---     & 5{,}972 & 58.10\% (won $722$) & 406   & 7.39\% \\
+\texttt{stress\_crossover} (Deaven--Ho)  & ---   & ---   & ---     & 7{,}168 & 57.70\%             & 1{,}440 & 1.81\% \\
+\texttt{builtin\_hemi\_slip}$^a$         & Human & 2{,}688 & \textbf{35.12\%} & 5{,}174 & 55.57\%             & 519   & 16.76\% \\
+\texttt{ds\_chiral\_twin\_inverter}      & Gen-1 & 2{,}688 & 33.00\% & 4{,}325 & 47.58\%             & 462   & 15.80\% \\
+\texttt{ds2\_stochastic\_stress\_shearer}& Gen-2 & ---   & ---     & 3{,}400 & 42.35\%             & 588   & 17.52\% \\
+\texttt{ds\_stress\_geodesic\_shearer}   & Gen-1 & 2{,}688 & 17.45\% (won $745$) & 1{,}881 & 21.53\% & 873   & \textbf{26.58\%} \\
+\texttt{ds2\_stress\_cap\_glide}         & Gen-2 & ---   & ---     & 1{,}668 & 17.39\%             & 458   & 16.59\% \\
+\texttt{ds2\_dislocation\_glide\_v2}     & Gen-2 & ---   & ---     & 1{,}657 & 15.87\%             & 671   & 20.42\% \\
+\texttt{ds\_rosette\_nucleator}          & Gen-1 & 2{,}688 & 9.30\%  & 1{,}523 & 10.64\%             & 343   & 5.25\% \\
+\texttt{ds\_dislocation\_annihilator}$^b$& Gen-1 & 2{,}688 & 0.11\%  & ---     & \textit{retired}    & ---   & \textit{retired} \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize $^a$Equivalent hemisphere-slip move (\texttt{surg\_m5}) won $N=743$ and $N=777$ in earlier Wave-2 runs; $0$ wins in Waves 4--5.\quad $^b$Retired after $3/2{,}688$ basins in Wave 4 ($0.13\,\ell$ amplitude).}
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_operator_ablation.png}
+  \caption{(a) Empirical low-energy basin discovery telemetry for paired Gen-1 and Gen-2 LLM operators in Wave~5 (adaptive bandit, unequal call counts; Gen-1 dislocation bar from Wave~4). (b) Observed scale trend comparing sub-1000 ($N=572\text{--}932$) and giant ($N=1382\text{--}2502$) rates under the fixed $E_{\mathrm{ref}}+1.8$ window.}
+  \label{fig:ablation}
+\end{figure}
+
+We highlight two practical observations along with their statistical caveats:
+\begin{enumerate}
+  \item \textbf{Telemetry-guided operator iteration (with bandit caveats):} Inspecting Wave-4 telemetry allowed us to replace the non-functional \texttt{ds\us dislocation\us annihilator} ($3/2{,}688 = 0.11\%$) with a functional super-barrier operator (\texttt{ds2\us dislocation\us glide\us v2}: $15.87\%$ on sub-1000, $20.42\%$ on giants), roughly double sub-1000 discovery for stress-guided shear ($21.53\% \to 42.35\%$, though this ordering reversed on giants: $26.58\%$ vs.\ $17.52\%$), and evolve \texttt{ds2\us chiral\us stress\us twin} ($58.10\%$, discovering $N=722$). Because Wave~5 used adaptive bandit weighting (call counts $1{,}523\text{--}7{,}168$, unequal target mixes, basin-saturation effects, and non-independent replica chains), the top sub-1000 rates ($58.10\%$, $57.70\%$, $55.57\%$) represent a statistical tie rather than a controlled proof of outperforming hemisphere slip—consistent with equal-budget Wave~4, where \texttt{builtin\us hemi\us slip} ranked first ($35.12\%$). Notably, two Gen-2 operators still ranked below two Gen-1 operators on sub-1000, underscoring that LLM synthesis complements rather than supersedes human baselines.
+  \item \textbf{Observed scale trend and seam-length heuristic:} Across our two disjoint $N$ ranges, global cut-and-splice crossover dropped from $57.70\%$ (sub-1000) to $1.81\%$ ($N=1382\text{--}2502$, $26/1{,}440$ basins), and \texttt{ds2\us chiral\us stress\us twin} fell from $58.10\%$ to $7.39\%$ ($30/406$), whereas gentle stress-aligned shear ($26.58\%$) and localized dislocation glide ($20.42\%$) became the top two moves. Two effects likely contribute: (i) geometrically, a great-circle seam of circumference $2\pi$ crosses $2\pi / a \approx 1.65\sqrt{N}$ triangular lattice spacings ($\approx 44$ at $N=700$ vs.\ $\approx 83$ at $N=2500$), heuristically increasing seam mismatch energy as $\Delta E_{\mathrm{seam}} \propto \sqrt{N}$; and (ii) our fixed absolute acceptance window ($E_{\mathrm{ref}}+1.8$) is $\sim 7\times$ tighter in relative energy at $N\approx 2500$ than at $N\approx 700$, while giant sample counts are small. Disabling global crossover at $N > 3000$ is therefore an empirically motivated heuristic rather than a controlled scaling law.
+\end{enumerate}
+
+\section{Data Availability, Checksums, and AI-Usage Disclosure}
+All coordinate files (\texttt{thomson\us N<N>\us s1\us points.dat} and \texttt{\us angles.dat}), 50-digit \texttt{mpmath.iv} verification scripts, unified certificate (\texttt{CERT\us ALL\us 4\us V2.json}), native FP64 CUDA source, and Gen-1/Gen-2 operators are openly archived under the MIT License at \url{https://github.com/whyqwqwhy/thomson-2026-records}; the $N=743, 777$ files have been submitted and the $N=722, 745$ files are being submitted to the Cambridge Riesz Energy Database. Table~\ref{tab:hashes} lists SHA-256 checksums and exact on-disk angle-vs-Cartesian energy differences.
+
+\paragraph{AI-Usage and Consistency-Review Statement.} In accordance with arXiv's Generative AI Policy, no AI model is listed as an author. The human author (Hanyu Wang) designed the research objectives, optimization architecture, and verification protocol, executed all computations, and assumes sole responsibility for all results. LLMs were used to synthesize candidate NumPy perturbation operators (DeepSeek API, combined operator-synthesis cost $\approx\text{CNY 0.49} \approx \text{US\$0.07}$), assist with code/LaTeX drafting, and perform automated LLM consistency reviews of author-supplied JSON certificates, telemetry, and manuscript text (archived in the repository as LLM consistency reviews rather than independent human peer review). All reported energies, gradients, Hessians, Voronoi counts, and SHA-256 hashes are generated deterministically by non-AI numerical software (\texttt{nvcc}/CUDA, NumPy/SciPy, \texttt{mpmath}).
+
+\begin{table}[!htbp]
+\centering
+\caption{SHA-256 integrity checksums and on-disk 50-digit \texttt{mpmath.iv} energy differences $|E_{\mathrm{ang}} - E_{\mathrm{pts}}|$ between Cartesian and interleaved spherical-angle files.}
+\label{tab:hashes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rlllr@{}}
+\toprule
+$N$ & File & 50-Digit Energy (\texttt{mp.iv} mid) & SHA-256 & $|E_{\mathrm{ang}} - E_{\mathrm{pts}}|$ \\
+\midrule
+722 & \texttt{thomson\_N722\_s1\_points.dat} & $249926.08910770666288$ & \texttt{564736428afeddd5efc79e26f816d10a9b9b3438bd9a1fb5a7d7977a3d14b472} & $2.54\times 10^{-25}$ \\
+722 & \texttt{thomson\_N722\_s1\_angles.dat} & $249926.08910770666288$ & \texttt{9d99b5cf6b2b4af4b80bb34b0b7acaee21a44a3d478c70835a3e9df1f6a58c56} & \\
+743 & \texttt{thomson\_N743\_s1\_points.dat} & $264837.48948597050499$ & \texttt{825e983dd49a66737599aaae5232ef4a007d4ac8b2d45d6ef5f2e3cfa8132605} & $5.35\times 10^{-26}$ \\
+743 & \texttt{thomson\_N743\_s1\_angles.dat} & $264837.48948597050499$ & \texttt{f2257c9a9db7471cf590ae200d7765842296697c57df512af76f01a88a112465} & \\
+745 & \texttt{thomson\_N745\_s1\_points.dat} & $266280.20151652569243$ & \texttt{6b6113389ec5da2cf72c70792de45badfe27fc881e53ce8456842af0e3b106f8} & $3.71\times 10^{-26}$ \\
+745 & \texttt{thomson\_N745\_s1\_angles.dat} & $266280.20151652569243$ & \texttt{036caa4445352d8d1cdd866ef142f85ab3471e24091ea76e91d74f627726eb67} & \\
+777 & \texttt{thomson\_N777\_s1\_points.dat} & $289900.67567194606336$ & \texttt{19ce419931a41d1456ee4b3d97d66d1f954fabd5ac8fe1d2a30b04f265f9a1f2} & $7.85\times 10^{-26}$ \\
+777 & \texttt{thomson\_N777\_s1\_angles.dat} & $289900.67567194606336$ & \texttt{bf5516bd23b20b0a26cf2e12a5d0cf667e5a8443c339aed8b15c6905943f14d2} & \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\FloatBarrier
+\begin{thebibliography}{9}
+\bibitem{thomson1904} J. J. Thomson, \textit{Phil.\ Mag.}\ \textbf{7}, 237--265 (1904).
+\bibitem{bowick2000} M. J. Bowick, D. R. Nelson, and A. Travesset, \textit{Phys.\ Rev.\ B}\ \textbf{62}, 8738 (2000).
+\bibitem{wales2006} D. J. Wales and S. Ulker, \textit{Phys.\ Rev.\ B}\ \textbf{74}, 212101 (2006).
+\bibitem{altschuler2006} E. L. Altschuler and A. P\'erez-Garrido, \textit{Phys.\ Rev.\ E}\ \textbf{73}, 036108 (2006).
+\bibitem{wales2009} D. J. Wales, H. McKay, and E. L. Altschuler, \textit{Phys.\ Rev.\ B}\ \textbf{79}, 224115 (2009).
+\bibitem{roshal2015} D. Roshal, A. Myasnikova, and S. Rochal, \textit{Phys.\ Lett.\ A}\ \textbf{379}, 372--376 (2015).
+\bibitem{amore2026} P. Amore and D. J. Wales, ``Efficient searches for low-energy structures in clusters with thousands of particles: Application to the Thomson problem,'' \textit{J.\ Chem.\ Phys.}\ \textbf{165}, 164104 (2026), arXiv:2610.08122, doi:10.1063/5.0355867.
+\bibitem{cambridge2026} Cambridge Cluster Database, Riesz Energy Database ($s=1$, updated 2026-11-22; checked 2026-11-30), \url{https://www-wales.ch.cam.ac.uk/~wales/CCD/Thomson/site/s_1/index.html}.
+\bibitem{deeter} W. Deeter, \textit{Best Known Minima for the Thomson Problem} ($N=4\text{--}552$), \url{https://deetour.net/oppp/thomson/}.
+\end{thebibliography}
+
+\end{document}

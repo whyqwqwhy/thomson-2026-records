@@ -1,0 +1,465 @@
+{
+  "metadata": {
+    "arxiv_2610_08122": {
+      "jref": null,
+      "doi": "10.48550/arXiv.2610.08122",
+      "dateline": "[Submitted on 6 Oct 2026]"
+    },
+    "cambridge_live_20261130": {
+      "date_match": "2026-11-22",
+      "722": null,
+      "743": null,
+      "745": null,
+      "777": null
+    },
+    "syracuse_status": "HTTP 502 Bad Gateway (checked 2026-11-29)",
+    "deeter_max_N": 552,
+    "gen1_manifest": [
+      {
+        "name": "ds_rosette_nucleator",
+        "ok": true,
+        "msg": "PASS",
+        "runtime_ms_N932": 7.02,
+        "code_path": "C:\\Users\\ASUS\\.gemini\\antigravity\\scratch\\packing-thomson-swarm\\runs\\deepseek_wave4_ops\\ds_rosette_nucleator.py",
+        "est_cny": 0.04817
+      },
+      {
+        "name": "ds_dislocation_annihilator",
+        "ok": false,
+        "msg": "SyntaxError: invalid syntax (<deepseek_op>, line 1)",
+        "runtime_ms_N932": 0.0,
+        "code_path": "C:\\Users\\ASUS\\.gemini\\antigravity\\scratch\\packing-thomson-swarm\\runs\\deepseek_wave4_ops\\ds_dislocation_annihilator.py",
+        "est_cny": 0.0662
+      },
+      {
+        "name": "ds_chiral_twin_inverter",
+        "ok": true,
+        "msg": "PASS",
+        "runtime_ms_N932": 2.16,
+        "code_path": "C:\\Users\\ASUS\\.gemini\\antigravity\\scratch\\packing-thomson-swarm\\runs\\deepseek_wave4_ops\\ds_chiral_twin_inverter.py",
+        "est_cny": 0.05312
+      },
+      {
+        "name": "ds_stress_geodesic_shearer",
+        "ok": true,
+        "msg": "PASS",
+        "runtime_ms_N932": 5.46,
+        "code_path": "C:\\Users\\ASUS\\.gemini\\antigravity\\scratch\\packing-thomson-swarm\\runs\\deepseek_wave4_ops\\ds_stress_geodesic_shearer.py",
+        "est_cny": 0.05803
+      }
+    ],
+    "gen2_manifest": [
+      {
+        "name": "ds2_stochastic_stress_shearer",
+        "ok": true,
+        "msg": "PASS",
+        "metrics": {
+          "N762": {
+            "ms": 4.36,
+            "max_disp_ell": 1.278,
+            "stoch_diff_ell": 1.649
+          },
+          "N932": {
+            "ms": 2.62,
+            "max_disp_ell": 1.828,
+            "stoch_diff_ell": 2.173
+          },
+          "N2832": {
+            "ms": 28.11,
+            "max_disp_ell": 1.061,
+            "stoch_diff_ell": 1.863
+          }
+        },
+        "code_path": "C:\\Users\\ASUS\\.gemini\\antigravity\\scratch\\packing-thomson-swarm\\runs\\deepseek_gen2_ops\\ds2_stochastic_stress_shearer.py",
+        "est_cny": 0.0469
+      },
+      {
+        "name": "ds2_stress_cap_glide",
+        "ok": true,
+        "msg": "PASS",
+        "metrics": {
+          "N762": {
+            "ms": 2.94,
+            "max_disp_ell": 1.333,
+            "stoch_diff_ell": 2.175
+          },
+          "N932": {
+            "ms": 3.04,
+            "max_disp_ell": 1.084,
+            "stoch_diff_ell": 2.538
+          },
+          "N2832": {
+            "ms": 30.48,
+            "max_disp_ell": 1.024,
+            "stoch_diff_ell": 1.236
+          }
+        },
+        "code_path": "C:\\Users\\ASUS\\.gemini\\antigravity\\scratch\\packing-thomson-swarm\\runs\\deepseek_gen2_ops\\ds2_stress_cap_glide.py",
+        "est_cny": 0.04022
+      },
+      {
+        "name": "ds2_dislocation_glide_v2",
+        "ok": true,
+        "msg": "PASS",
+        "metrics": {
+          "N762": {
+            "ms": 7.37,
+            "max_disp_ell": 0.809,
+            "stoch_diff_ell": 1.758
+          },
+          "N932": {
+            "ms": 7.43,
+            "max_disp_ell": 0.948,
+            "stoch_diff_ell": 1.552
+          },
+          "N2832": {
+            "ms": 21.48,
+            "max_disp_ell": 0.991,
+            "stoch_diff_ell": 1.055
+          }
+        },
+        "code_path": "C:\\Users\\ASUS\\.gemini\\antigravity\\scratch\\packing-thomson-swarm\\runs\\deepseek_gen2_ops\\ds2_dislocation_glide_v2.py",
+        "est_cny": 0.0918
+      },
+      {
+        "name": "ds2_chiral_stress_twin",
+        "ok": true,
+        "msg": "PASS",
+        "metrics": {
+          "N762": {
+            "ms": 2.68,
+            "max_disp_ell": 13.139,
+            "stoch_diff_ell": 15.542
+          },
+          "N932": {
+            "ms": 4.26,
+            "max_disp_ell": 17.06,
+            "stoch_diff_ell": 17.203
+          },
+          "N2832": {
+            "ms": 35.8,
+            "max_disp_ell": 29.202,
+            "stoch_diff_ell": 30.01
+          }
+        },
+        "code_path": "C:\\Users\\ASUS\\.gemini\\antigravity\\scratch\\packing-thomson-swarm\\runs\\deepseek_gen2_ops\\ds2_chiral_stress_twin.py",
+        "est_cny": 0.0614
+      }
+    ],
+    "g1_cambridge_relax_2000iter_cuda": {
+      "722": {
+        "energy": 249926.1662871907,
+        "grad": 8.252e-12,
+        "accepted": 169
+      },
+      "743": {
+        "energy": 264837.585850362,
+        "grad": 5.72e-12
+      },
+      "745": {
+        "energy": 266280.25892291084,
+        "grad": 8.691e-12,
+        "accepted": 171
+      },
+      "777": {
+        "energy": 289900.8082429849,
+        "grad": 7.25e-12
+      }
+    },
+    "audit_and_discovery_notes": {
+      "wave4_total_trajectories": 13440,
+      "wave5_sub1000_trajectories": 32768,
+      "wave5_giant_trajectories": 5760,
+      "combined_wave4_wave5_trajectories": 51968,
+      "N745_wave4_elapsed_s": 116.59,
+      "N722_wave5_elapsed_s": 91.6,
+      "giant_polishing_disclaimer": "N=3552 and N=5872 Cambridge seeds relaxed by ~1e-5 under CUDA L-BFGS polishing of the same basin; NO new putative minima are claimed for N>1000."
+    }
+  },
+  "records": {
+    "722": {
+      "N": 722,
+      "points_file": "thomson_N722_s1_points.dat",
+      "points_sha256": "564736428afeddd5efc79e26f816d10a9b9b3438bd9a1fb5a7d7977a3d14b472",
+      "angles_file": "thomson_N722_s1_angles.dat",
+      "angles_sha256": "9d99b5cf6b2b4af4b80bb34b0b7acaee21a44a3d478c70835a3e9df1f6a58c56",
+      "cam2026_mp_iv_lo": "[249926.1662871907374304429798691449045565170689634228684, 249926.1662871907374304429798691449045565170689634228684]",
+      "cam2026_mp_iv_hi": "[249926.1662871907374304429798691449045565170689637434154, 249926.1662871907374304429798691449045565170689637434154]",
+      "points_mp_iv_lo": "[249926.0891077066628827184523307271444395294098080627239, 249926.0891077066628827184523307271444395294098080627239]",
+      "points_mp_iv_hi": "[249926.0891077066628827184523307271444395294098083836213, 249926.0891077066628827184523307271444395294098083836213]",
+      "points_mp_iv_width": 3.208973483303831e-43,
+      "angles_mp_iv_lo": "[249926.0891077066628827184523309815801602453429402165649, 249926.0891077066628827184523309815801602453429402165649]",
+      "angles_mp_iv_hi": "[249926.0891077066628827184523309815801602453429405409655, 249926.0891077066628827184523309815801602453429405409655]",
+      "angles_vs_points_diff": 2.544357207159331e-25,
+      "strict_beat_cam2026": true,
+      "delta_E": -0.07717948407454772,
+      "math_fsum_energy": 249926.08910770665,
+      "fsum_vs_mpmath_diff": 0.0,
+      "max_tangent_grad": 8.646604448491924e-12,
+      "hessian_dim": 1444,
+      "hessian_norm2": 4275.291290636639,
+      "hessian_neg_gt_1e9": 0,
+      "hessian_rot_max_abs": 4.135238811986159e-12,
+      "hessian_lambda4": 3.809985638136592,
+      "hessian_ratio_l4_over_1e10H": 8911639.884002483,
+      "hessian_smallest6": [
+        -2.9616664851338e-12,
+        3.4515750058717655e-13,
+        4.135238811986159e-12,
+        3.809985638136592,
+        4.4515336638244785,
+        5.111713220022643
+      ],
+      "voronoi_cam2026": {
+        "5": 24,
+        "6": 686,
+        "7": 12
+      },
+      "voronoi_new": {
+        "5": 24,
+        "6": 686,
+        "7": 12
+      },
+      "voronoi_1e9_stable_10trials": true,
+      "phys_cam2026": {
+        "alpha_Q": 6.907106752945813e-05,
+        "V_span": 1.0948994862334303,
+        "V_min": 692.0828347407091,
+        "V_max": 693.1777342269426
+      },
+      "phys_new": {
+        "alpha_Q": 2.7638105259464307e-05,
+        "V_span": 1.0746261594772477,
+        "V_min": 692.093331579475,
+        "V_max": 693.1679577389523
+      },
+      "sym_hausdorff": {
+        "Ci": 0.09021566000914853,
+        "C2_principal": 0.0802117802277042,
+        "Cs_principal": 0.08077855888139929,
+        "C3_principal": 0.08202904230184145
+      },
+      "prior_art_three_catalog": {
+        "true_best": 249926.1662872,
+        "holder": "Cam_s1",
+        "cam_s1": 249926.1662872,
+        "classic": null,
+        "deeter": null
+      },
+      "point_group_label": "C1 (all Ci/C2/Cs/C3 principal-axis Hausdorff errors > 6.5e-2)"
+    },
+    "743": {
+      "N": 743,
+      "points_file": "thomson_N743_s1_points.dat",
+      "points_sha256": "825e983dd49a66737599aaae5232ef4a007d4ac8b2d45d6ef5f2e3cfa8132605",
+      "angles_file": "thomson_N743_s1_angles.dat",
+      "angles_sha256": "f2257c9a9db7471cf590ae200d7765842296697c57df512af76f01a88a112465",
+      "cam2026_mp_iv_lo": "[264837.5858503620609750247330365135042429496105103973171, 264837.5858503620609750247330365135042429496105103973171]",
+      "cam2026_mp_iv_hi": "[264837.5858503620609750247330365135042429496105107616547, 264837.5858503620609750247330365135042429496105107616547]",
+      "points_mp_iv_lo": "[264837.4894859705049876065702372474844829458035177793826, 264837.4894859705049876065702372474844829458035177793826]",
+      "points_mp_iv_hi": "[264837.4894859705049876065702372474844829458035181430195, 264837.4894859705049876065702372474844829458035181430195]",
+      "points_mp_iv_width": 3.6363695149229e-43,
+      "angles_mp_iv_lo": "[264837.4894859705049876065702373010100218243738253722876, 264837.4894859705049876065702373010100218243738253722876]",
+      "angles_mp_iv_hi": "[264837.489485970504987606570237301010021824373825745033, 264837.489485970504987606570237301010021824373825745033]",
+      "angles_vs_points_diff": 5.35255388785703e-26,
+      "strict_beat_cam2026": true,
+      "delta_E": -0.09636439155598742,
+      "math_fsum_energy": 264837.48948597047,
+      "fsum_vs_mpmath_diff": 0.0,
+      "max_tangent_grad": 7.2070752839286385e-12,
+      "hessian_dim": 1486,
+      "hessian_norm2": 4457.963792032502,
+      "hessian_neg_gt_1e9": 0,
+      "hessian_rot_max_abs": 9.041911606120749e-12,
+      "hessian_lambda4": 1.3922243539602648,
+      "hessian_ratio_l4_over_1e10H": 3123005.073411584,
+      "hessian_smallest6": [
+        -1.939752488847898e-12,
+        1.9470310427559333e-12,
+        9.041911606120749e-12,
+        1.3922243539602648,
+        3.620150902755581,
+        5.269339835205451
+      ],
+      "voronoi_cam2026": {
+        "5": 26,
+        "6": 703,
+        "7": 14
+      },
+      "voronoi_new": {
+        "5": 25,
+        "6": 705,
+        "7": 13
+      },
+      "voronoi_1e9_stable_10trials": true,
+      "phys_cam2026": {
+        "alpha_Q": 4.264070664555808e-05,
+        "V_span": 1.2921841664935982,
+        "V_min": 712.4527353727203,
+        "V_max": 713.7449195392139
+      },
+      "phys_new": {
+        "alpha_Q": 3.3195703206645444e-05,
+        "V_span": 1.1776190084492555,
+        "V_min": 712.5735902611802,
+        "V_max": 713.7512092696295
+      },
+      "sym_hausdorff": {
+        "Ci": 0.07895645091425506,
+        "C2_principal": 0.08018035298946913,
+        "Cs_principal": 0.07992916311599856,
+        "C3_principal": 0.08503043854930604
+      },
+      "prior_art_three_catalog": {
+        "true_best": 264837.4894859705,
+        "holder": "OURS_26",
+        "cam_s1": 264837.5858504,
+        "classic": null,
+        "deeter": null
+      },
+      "point_group_label": "C1 (all Ci/C2/Cs/C3 principal-axis Hausdorff errors > 6.5e-2)"
+    },
+    "745": {
+      "N": 745,
+      "points_file": "thomson_N745_s1_points.dat",
+      "points_sha256": "6b6113389ec5da2cf72c70792de45badfe27fc881e53ce8456842af0e3b106f8",
+      "angles_file": "thomson_N745_s1_angles.dat",
+      "angles_sha256": "036caa4445352d8d1cdd866ef142f85ab3471e24091ea76e91d74f627726eb67",
+      "cam2026_mp_iv_lo": "[266280.2589229108841027612058492879083227842483270922013, 266280.2589229108841027612058492879083227842483270922013]",
+      "cam2026_mp_iv_hi": "[266280.2589229108841027612058492879083227842483274635454, 266280.2589229108841027612058492879083227842483274635454]",
+      "points_mp_iv_lo": "[266280.2015165256924341327215465312563711860390098116981, 266280.2015165256924341327215465312563711860390098116981]",
+      "points_mp_iv_hi": "[266280.2015165256924341327215465312563711860390101942526, 266280.2015165256924341327215465312563711860390101942526]",
+      "points_mp_iv_width": 3.825544807606751e-43,
+      "angles_mp_iv_lo": "[266280.201516525692434132721546568317816049690741746822, 266280.201516525692434132721546568317816049690741746822]",
+      "angles_mp_iv_hi": "[266280.2015165256924341327215465683178160496907421244719, 266280.2015165256924341327215465683178160496907421244719]",
+      "angles_vs_points_diff": 3.706144486365173e-26,
+      "strict_beat_cam2026": true,
+      "delta_E": -0.05740638519166862,
+      "math_fsum_energy": 266280.2015165257,
+      "fsum_vs_mpmath_diff": 5.820766091346741e-11,
+      "max_tangent_grad": 9.924834887968353e-12,
+      "hessian_dim": 1490,
+      "hessian_norm2": 4472.305019001531,
+      "hessian_neg_gt_1e9": 0,
+      "hessian_rot_max_abs": 5.72842967640089e-12,
+      "hessian_lambda4": 3.2790932220380045,
+      "hessian_ratio_l4_over_1e10H": 7331998.171202736,
+      "hessian_smallest6": [
+        -5.72842967640089e-12,
+        -1.8170521022118198e-12,
+        -1.212365999625181e-12,
+        3.2790932220380045,
+        4.0057644994564825,
+        4.642313066159858
+      ],
+      "voronoi_cam2026": {
+        "5": 25,
+        "6": 707,
+        "7": 13
+      },
+      "voronoi_new": {
+        "5": 24,
+        "6": 709,
+        "7": 12
+      },
+      "voronoi_1e9_stable_10trials": true,
+      "phys_cam2026": {
+        "alpha_Q": 2.4212265822609602e-05,
+        "V_span": 1.1919443927728253,
+        "V_min": 714.5138188539106,
+        "V_max": 715.7057632466834
+      },
+      "phys_new": {
+        "alpha_Q": 2.200651607991988e-05,
+        "V_span": 1.0779875318814902,
+        "V_min": 714.611953330194,
+        "V_max": 715.6899408620754
+      },
+      "sym_hausdorff": {
+        "Ci": 0.07951166730934948,
+        "C2_principal": 0.07882455191354726,
+        "Cs_principal": 0.07993850336485225,
+        "C3_principal": 0.08032563387212992
+      },
+      "prior_art_three_catalog": {
+        "true_best": 266280.2589229,
+        "holder": "Cam_s1",
+        "cam_s1": 266280.2589229,
+        "classic": null,
+        "deeter": null
+      },
+      "point_group_label": "C1 (all Ci/C2/Cs/C3 principal-axis Hausdorff errors > 6.5e-2)"
+    },
+    "777": {
+      "N": 777,
+      "points_file": "thomson_N777_s1_points.dat",
+      "points_sha256": "19ce419931a41d1456ee4b3d97d66d1f954fabd5ac8fe1d2a30b04f265f9a1f2",
+      "angles_file": "thomson_N777_s1_angles.dat",
+      "angles_sha256": "bf5516bd23b20b0a26cf2e12a5d0cf667e5a8443c339aed8b15c6905943f14d2",
+      "cam2026_mp_iv_lo": "[289900.8082429848528736108965210481433034969398079039169, 289900.8082429848528736108965210481433034969398079039169]",
+      "cam2026_mp_iv_hi": "[289900.8082429848528736108965210481433034969398083642434, 289900.8082429848528736108965210481433034969398083642434]",
+      "points_mp_iv_lo": "[289900.6756719460633592272853478238427265337052410145796, 289900.6756719460633592272853478238427265337052410145796]",
+      "points_mp_iv_hi": "[289900.6756719460633592272853478238427265337052414693009, 289900.6756719460633592272853478238427265337052414693009]",
+      "points_mp_iv_width": 4.547213516734031e-43,
+      "angles_mp_iv_lo": "[289900.6756719460633592272853479023882991945348412811224, 289900.6756719460633592272853479023882991945348412811224]",
+      "angles_mp_iv_hi": "[289900.6756719460633592272853479023882991945348417435509, 289900.6756719460633592272853479023882991945348417435509]",
+      "angles_vs_points_diff": 7.854557266082959e-26,
+      "strict_beat_cam2026": true,
+      "delta_E": -0.13257103878951437,
+      "math_fsum_energy": 289900.675671946,
+      "fsum_vs_mpmath_diff": 0.0,
+      "max_tangent_grad": 9.192391085239267e-12,
+      "hessian_dim": 1554,
+      "hessian_norm2": 4757.314893850379,
+      "hessian_neg_gt_1e9": 0,
+      "hessian_rot_max_abs": 6.598060301106113e-12,
+      "hessian_lambda4": 4.037500760960158,
+      "hessian_ratio_l4_over_1e10H": 8486931.916529845,
+      "hessian_smallest6": [
+        -2.9096930765700486e-12,
+        8.214174847593944e-13,
+        6.598060301106113e-12,
+        4.037500760960158,
+        4.506650171726593,
+        5.49320090572348
+      ],
+      "voronoi_cam2026": {
+        "5": 24,
+        "6": 741,
+        "7": 12
+      },
+      "voronoi_new": {
+        "5": 24,
+        "6": 741,
+        "7": 12
+      },
+      "voronoi_1e9_stable_10trials": true,
+      "phys_cam2026": {
+        "alpha_Q": 6.121822087284956e-05,
+        "V_span": 1.3459738661545089,
+        "V_min": 745.8033065033512,
+        "V_max": 747.1492803695057
+      },
+      "phys_new": {
+        "alpha_Q": 7.478827805507127e-05,
+        "V_span": 1.0802886036259451,
+        "V_min": 745.9882743820691,
+        "V_max": 747.068562985695
+      },
+      "sym_hausdorff": {
+        "Ci": 0.07732188564615133,
+        "C2_principal": 8.196755065123612e-12,
+        "Cs_principal": 0.07732188564984137,
+        "C3_principal": 0.0785328705911008
+      },
+      "prior_art_three_catalog": {
+        "true_best": 289900.6756719461,
+        "holder": "OURS_26",
+        "cam_s1": 289900.808243,
+        "classic": null,
+        "deeter": null
+      },
+      "point_group_label": "C2 (rotational Hausdorff error 8.20e-12; C2-subspace re-opt dE = +5.82e-11)"
+    }
+  }
+}

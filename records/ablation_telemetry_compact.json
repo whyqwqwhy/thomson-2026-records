@@ -1,0 +1,1649 @@
+{
+  "wave4": [
+    {
+      "N": 745,
+      "true_global_best_before": 266280.2589229,
+      "best_energy": 266280.2015165257,
+      "delta_vs_true": -0.057406374311540276,
+      "beat_true_global_best": true,
+      "max_tangent_grad": 9.907422258264973e-12,
+      "winning_operator": "ds_stress_geodesic_shearer",
+      "unique_low_basins": 573,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 512,
+          "distinct_low_basins": 234,
+          "best_delta": 1.0826624929904938e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 512,
+          "distinct_low_basins": 213,
+          "best_delta": -0.05740637436974794,
+          "wins": 0
+        },
+        "ds_dislocation_annihilator": {
+          "calls": 512,
+          "distinct_low_basins": 1,
+          "best_delta": -0.05740637436974794,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 512,
+          "distinct_low_basins": 35,
+          "best_delta": -0.05740637436974794,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 512,
+          "distinct_low_basins": 89,
+          "best_delta": -0.057406374311540276,
+          "wins": 1
+        }
+      },
+      "elapsed_s": 116.59
+    },
+    {
+      "N": 1382,
+      "true_global_best_before": 926576.0908469,
+      "best_energy": 926576.0908468722,
+      "delta_vs_true": -2.782326191663742e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 6.999740996401439e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 195,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 256,
+          "distinct_low_basins": 47,
+          "best_delta": -2.782326191663742e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 256,
+          "distinct_low_basins": 51,
+          "best_delta": -2.782326191663742e-08,
+          "wins": 0
+        },
+        "ds_dislocation_annihilator": {
+          "calls": 256,
+          "distinct_low_basins": 1,
+          "best_delta": -2.782326191663742e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 256,
+          "distinct_low_basins": 33,
+          "best_delta": -2.782326191663742e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 256,
+          "distinct_low_basins": 62,
+          "best_delta": -2.782326191663742e-08,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 305.28
+    },
+    {
+      "N": 2000,
+      "true_global_best_before": 1950575.5888846,
+      "best_energy": 1950575.5888845564,
+      "delta_vs_true": -4.353933036327362e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 9.140378870284502e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 66,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 192,
+          "distinct_low_basins": 12,
+          "best_delta": -4.377216100692749e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 192,
+          "distinct_low_basins": 16,
+          "best_delta": -4.377216100692749e-08,
+          "wins": 0
+        },
+        "ds_dislocation_annihilator": {
+          "calls": 192,
+          "distinct_low_basins": 0,
+          "best_delta": -4.377216100692749e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 192,
+          "distinct_low_basins": 12,
+          "best_delta": -4.377216100692749e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 192,
+          "distinct_low_basins": 25,
+          "best_delta": -4.377216100692749e-08,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 603.09
+    },
+    {
+      "N": 2192,
+      "true_global_best_before": 2345720.9791025,
+      "best_energy": 2345720.9791024635,
+      "delta_vs_true": -3.632158041000366e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 9.695098574840087e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 68,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 192,
+          "distinct_low_basins": 14,
+          "best_delta": -3.632158041000366e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 192,
+          "distinct_low_basins": 15,
+          "best_delta": -3.632158041000366e-08,
+          "wins": 0
+        },
+        "ds_dislocation_annihilator": {
+          "calls": 192,
+          "distinct_low_basins": 0,
+          "best_delta": -3.632158041000366e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 192,
+          "distinct_low_basins": 21,
+          "best_delta": -3.632158041000366e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 192,
+          "distinct_low_basins": 17,
+          "best_delta": -3.632158041000366e-08,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 739.5
+    },
+    {
+      "N": 743,
+      "true_global_best_before": 264837.4894859705,
+      "best_energy": 264837.48948597047,
+      "delta_vs_true": -5.820766091346741e-11,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 7.187040548432661e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 564,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 512,
+          "distinct_low_basins": 222,
+          "best_delta": -5.820766091346741e-11,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 512,
+          "distinct_low_basins": 204,
+          "best_delta": -5.820766091346741e-11,
+          "wins": 0
+        },
+        "ds_dislocation_annihilator": {
+          "calls": 512,
+          "distinct_low_basins": 0,
+          "best_delta": -5.820766091346741e-11,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 512,
+          "distinct_low_basins": 57,
+          "best_delta": -5.820766091346741e-11,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 512,
+          "distinct_low_basins": 80,
+          "best_delta": -5.820766091346741e-11,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 110.98
+    },
+    {
+      "N": 912,
+      "true_global_best_before": 400657.6165027,
+      "best_energy": 400657.61650271947,
+      "delta_vs_true": 1.9441358745098114e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 9.818816187382852e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 576,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 512,
+          "distinct_low_basins": 214,
+          "best_delta": 1.9441358745098114e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 512,
+          "distinct_low_basins": 210,
+          "best_delta": 1.9441358745098114e-08,
+          "wins": 0
+        },
+        "ds_dislocation_annihilator": {
+          "calls": 512,
+          "distinct_low_basins": 1,
+          "best_delta": 1.9441358745098114e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 512,
+          "distinct_low_basins": 46,
+          "best_delta": 1.9441358745098114e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 512,
+          "distinct_low_basins": 104,
+          "best_delta": 1.9441358745098114e-08,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 180.07
+    },
+    {
+      "N": 932,
+      "true_global_best_before": 418594.23395,
+      "best_energy": 418594.2339499581,
+      "delta_vs_true": -4.190951585769653e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 9.64428796021184e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 518,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 512,
+          "distinct_low_basins": 201,
+          "best_delta": -4.1851308196783066e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 512,
+          "distinct_low_basins": 178,
+          "best_delta": -4.190951585769653e-08,
+          "wins": 0
+        },
+        "ds_dislocation_annihilator": {
+          "calls": 512,
+          "distinct_low_basins": 0,
+          "best_delta": -4.190951585769653e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 512,
+          "distinct_low_basins": 46,
+          "best_delta": -4.190951585769653e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 512,
+          "distinct_low_basins": 92,
+          "best_delta": -4.190951585769653e-08,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 202.67
+    }
+  ],
+  "wave5_sub1000": [
+    {
+      "N": 722,
+      "true_global_best_before": 249926.1662872,
+      "best_energy": 249926.08910770662,
+      "delta_vs_true": -0.07717949338257313,
+      "beat_true_global_best": true,
+      "max_tangent_grad": 8.712821513978404e-12,
+      "winning_operator": "ds2_chiral_stress_twin",
+      "unique_low_basins": 1140,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 271,
+          "distinct_low_basins": 173,
+          "best_delta": -9.313225746154785e-09,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 462,
+          "distinct_low_basins": 313,
+          "best_delta": -0.07717949338257313,
+          "wins": 1
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 74,
+          "distinct_low_basins": 10,
+          "best_delta": -9.313225746154785e-09,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 282,
+          "distinct_low_basins": 144,
+          "best_delta": -9.313225746154785e-09,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 85,
+          "distinct_low_basins": 15,
+          "best_delta": -9.313225746154785e-09,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 258,
+          "distinct_low_basins": 129,
+          "best_delta": -9.313225746154785e-09,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 85,
+          "distinct_low_basins": 7,
+          "best_delta": -9.313225746154785e-09,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 83,
+          "distinct_low_basins": 15,
+          "best_delta": -9.313225746154785e-09,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 333,
+          "best_delta": 0.4654856146371458,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 91.6
+    },
+    {
+      "N": 572,
+      "true_global_best_before": 156036.219291,
+      "best_energy": 156036.21929102123,
+      "delta_vs_true": 2.1245796233415604e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 9.399019709937458e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 1233,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 363,
+          "distinct_low_basins": 239,
+          "best_delta": 2.121669240295887e-08,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 409,
+          "distinct_low_basins": 308,
+          "best_delta": 2.1245796233415604e-08,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 118,
+          "distinct_low_basins": 22,
+          "best_delta": 2.121669240295887e-08,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 177,
+          "distinct_low_basins": 117,
+          "best_delta": 2.1245796233415604e-08,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 74,
+          "distinct_low_basins": 10,
+          "best_delta": 2.121669240295887e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 258,
+          "distinct_low_basins": 135,
+          "best_delta": 2.121669240295887e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 90,
+          "distinct_low_basins": 14,
+          "best_delta": 2.121669240295887e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 111,
+          "distinct_low_basins": 23,
+          "best_delta": 2.1245796233415604e-08,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 364,
+          "best_delta": 0.32563133421353996,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 56.4
+    },
+    {
+      "N": 672,
+      "true_global_best_before": 216169.9939945,
+      "best_energy": 216169.99399449833,
+      "delta_vs_true": -1.6589183360338211e-09,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 7.789480304674799e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 1145,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 332,
+          "distinct_low_basins": 212,
+          "best_delta": -1.6880221664905548e-09,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 386,
+          "distinct_low_basins": 266,
+          "best_delta": -1.6589183360338211e-09,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 78,
+          "distinct_low_basins": 13,
+          "best_delta": -1.6880221664905548e-09,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 235,
+          "distinct_low_basins": 115,
+          "best_delta": -1.6589183360338211e-09,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 105,
+          "distinct_low_basins": 25,
+          "best_delta": -1.6880221664905548e-09,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 260,
+          "distinct_low_basins": 139,
+          "best_delta": -1.6880221664905548e-09,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 101,
+          "distinct_low_basins": 11,
+          "best_delta": -1.6880221664905548e-09,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 103,
+          "distinct_low_basins": 16,
+          "best_delta": -1.6880221664905548e-09,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 347,
+          "best_delta": 0.42502009429153986,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 78.71
+    },
+    {
+      "N": 739,
+      "true_global_best_before": 261963.5020771,
+      "best_energy": 261963.502077098,
+      "delta_vs_true": -2.0081643015146255e-09,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 8.909018678962778e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 942,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 319,
+          "distinct_low_basins": 165,
+          "best_delta": -2.066371962428093e-09,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 427,
+          "distinct_low_basins": 247,
+          "best_delta": -2.066371962428093e-09,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 130,
+          "distinct_low_basins": 28,
+          "best_delta": -2.066371962428093e-09,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 150,
+          "distinct_low_basins": 57,
+          "best_delta": -2.066371962428093e-09,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 113,
+          "distinct_low_basins": 19,
+          "best_delta": -2.066371962428093e-09,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 275,
+          "distinct_low_basins": 126,
+          "best_delta": -2.0372681319713593e-09,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 79,
+          "distinct_low_basins": 6,
+          "best_delta": -2.066371962428093e-09,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 107,
+          "distinct_low_basins": 20,
+          "best_delta": -2.066371962428093e-09,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 273,
+          "best_delta": 0.39525014188257046,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 101.65
+    },
+    {
+      "N": 743,
+      "true_global_best_before": 264837.4894859705,
+      "best_energy": 264837.48948597047,
+      "delta_vs_true": -5.820766091346741e-11,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 7.220544230746294e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 966,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 270,
+          "distinct_low_basins": 150,
+          "best_delta": -5.820766091346741e-11,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 434,
+          "distinct_low_basins": 264,
+          "best_delta": -5.820766091346741e-11,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 143,
+          "distinct_low_basins": 27,
+          "best_delta": -5.820766091346741e-11,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 222,
+          "distinct_low_basins": 89,
+          "best_delta": -5.820766091346741e-11,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 107,
+          "distinct_low_basins": 21,
+          "best_delta": -5.820766091346741e-11,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 225,
+          "distinct_low_basins": 97,
+          "best_delta": -5.820766091346741e-11,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 124,
+          "distinct_low_basins": 19,
+          "best_delta": -5.820766091346741e-11,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 75,
+          "distinct_low_basins": 7,
+          "best_delta": -5.820766091346741e-11,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 291,
+          "best_delta": 0.5191576053039171,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 99.03
+    },
+    {
+      "N": 752,
+      "true_global_best_before": 271360.9889196,
+      "best_energy": 271360.98891958594,
+      "delta_vs_true": -1.4028046280145645e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 7.1918493438367406e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 893,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 277,
+          "distinct_low_basins": 150,
+          "best_delta": -1.414446160197258e-08,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 439,
+          "distinct_low_basins": 252,
+          "best_delta": -1.414446160197258e-08,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 135,
+          "distinct_low_basins": 24,
+          "best_delta": -1.414446160197258e-08,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 164,
+          "distinct_low_basins": 52,
+          "best_delta": -1.414446160197258e-08,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 94,
+          "distinct_low_basins": 10,
+          "best_delta": -1.414446160197258e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 246,
+          "distinct_low_basins": 109,
+          "best_delta": -1.414446160197258e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 103,
+          "distinct_low_basins": 13,
+          "best_delta": -1.414446160197258e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 142,
+          "distinct_low_basins": 34,
+          "best_delta": -1.414446160197258e-08,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 248,
+          "best_delta": 0.403599473007489,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 95.93
+    },
+    {
+      "N": 753,
+      "true_global_best_before": 272090.8085565,
+      "best_energy": 272090.8085565388,
+      "delta_vs_true": 3.876630216836929e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 9.690751645694352e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 975,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 377,
+          "distinct_low_basins": 208,
+          "best_delta": 3.876630216836929e-08,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 420,
+          "distinct_low_basins": 240,
+          "best_delta": 3.876630216836929e-08,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 82,
+          "distinct_low_basins": 8,
+          "best_delta": 3.876630216836929e-08,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 176,
+          "distinct_low_basins": 72,
+          "best_delta": 3.876630216836929e-08,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 72,
+          "distinct_low_basins": 8,
+          "best_delta": 3.876630216836929e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 275,
+          "distinct_low_basins": 135,
+          "best_delta": 3.876630216836929e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 87,
+          "distinct_low_basins": 6,
+          "best_delta": 3.876630216836929e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 111,
+          "distinct_low_basins": 23,
+          "best_delta": 3.876630216836929e-08,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 274,
+          "best_delta": 0.4945437152637169,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 94.48
+    },
+    {
+      "N": 755,
+      "true_global_best_before": 273553.3317336,
+      "best_energy": 273553.33173358033,
+      "delta_vs_true": -1.9674189388751984e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 9.926513438164999e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 977,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 248,
+          "distinct_low_basins": 142,
+          "best_delta": -1.973239704966545e-08,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 357,
+          "distinct_low_basins": 192,
+          "best_delta": -1.973239704966545e-08,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 89,
+          "distinct_low_basins": 13,
+          "best_delta": -1.973239704966545e-08,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 318,
+          "distinct_low_basins": 157,
+          "best_delta": -1.973239704966545e-08,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 106,
+          "distinct_low_basins": 15,
+          "best_delta": -1.973239704966545e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 289,
+          "distinct_low_basins": 157,
+          "best_delta": -1.973239704966545e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 69,
+          "distinct_low_basins": 4,
+          "best_delta": -1.973239704966545e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 124,
+          "distinct_low_basins": 24,
+          "best_delta": -1.973239704966545e-08,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 272,
+          "best_delta": 0.3261169418110512,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 91.21
+    },
+    {
+      "N": 759,
+      "true_global_best_before": 276490.0843822,
+      "best_energy": 276490.08438219875,
+      "delta_vs_true": -1.2223608791828156e-09,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 7.645466518585084e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 966,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 349,
+          "distinct_low_basins": 205,
+          "best_delta": -1.2223608791828156e-09,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 293,
+          "distinct_low_basins": 173,
+          "best_delta": -1.2223608791828156e-09,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 107,
+          "distinct_low_basins": 13,
+          "best_delta": -1.2223608791828156e-09,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 222,
+          "distinct_low_basins": 97,
+          "best_delta": -1.2223608791828156e-09,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 98,
+          "distinct_low_basins": 17,
+          "best_delta": -1.280568540096283e-09,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 251,
+          "distinct_low_basins": 125,
+          "best_delta": -1.2223608791828156e-09,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 108,
+          "distinct_low_basins": 16,
+          "best_delta": -1.2223608791828156e-09,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 172,
+          "distinct_low_basins": 47,
+          "best_delta": 0.0001544368569739163,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 272,
+          "best_delta": 0.517575555422809,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 111.11
+    },
+    {
+      "N": 762,
+      "true_global_best_before": 278703.0608815,
+      "best_energy": 278703.0608814992,
+      "delta_vs_true": -8.149072527885437e-10,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 9.237268349516867e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 988,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 336,
+          "distinct_low_basins": 190,
+          "best_delta": -9.313225746154785e-10,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 424,
+          "distinct_low_basins": 228,
+          "best_delta": -9.313225746154785e-10,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 102,
+          "distinct_low_basins": 16,
+          "best_delta": -9.313225746154785e-10,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 161,
+          "distinct_low_basins": 71,
+          "best_delta": -9.313225746154785e-10,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 91,
+          "distinct_low_basins": 15,
+          "best_delta": -9.313225746154785e-10,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 307,
+          "distinct_low_basins": 155,
+          "best_delta": -9.313225746154785e-10,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 71,
+          "distinct_low_basins": 3,
+          "best_delta": -9.313225746154785e-10,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 108,
+          "distinct_low_basins": 17,
+          "best_delta": -9.313225746154785e-10,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 292,
+          "best_delta": 0.34407336078584194,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 98.16
+    },
+    {
+      "N": 780,
+      "true_global_best_before": 292166.7658373,
+      "best_energy": 292166.7658372545,
+      "delta_vs_true": -4.5460183173418045e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 7.373229079276398e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 920,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 340,
+          "distinct_low_basins": 181,
+          "best_delta": -4.5460183173418045e-08,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 250,
+          "distinct_low_basins": 148,
+          "best_delta": -4.551839083433151e-08,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 81,
+          "distinct_low_basins": 7,
+          "best_delta": -4.551839083433151e-08,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 290,
+          "distinct_low_basins": 130,
+          "best_delta": -4.5460183173418045e-08,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 137,
+          "distinct_low_basins": 32,
+          "best_delta": -4.551839083433151e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 208,
+          "distinct_low_basins": 94,
+          "best_delta": -4.551839083433151e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 106,
+          "distinct_low_basins": 17,
+          "best_delta": -4.551839083433151e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 188,
+          "distinct_low_basins": 67,
+          "best_delta": -4.551839083433151e-08,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 243,
+          "best_delta": 0.5501365110976622,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 116.76
+    },
+    {
+      "N": 842,
+      "true_global_best_before": 340985.6576387,
+      "best_energy": 340985.6576387045,
+      "delta_vs_true": 4.540197551250458e-09,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 8.914738749531107e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 899,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 410,
+          "distinct_low_basins": 226,
+          "best_delta": 4.48198989033699e-09,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 334,
+          "distinct_low_basins": 181,
+          "best_delta": 4.540197551250458e-09,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 113,
+          "distinct_low_basins": 22,
+          "best_delta": 4.540197551250458e-09,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 173,
+          "distinct_low_basins": 58,
+          "best_delta": 4.540197551250458e-09,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 116,
+          "distinct_low_basins": 21,
+          "best_delta": 4.48198989033699e-09,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 273,
+          "distinct_low_basins": 128,
+          "best_delta": 4.48198989033699e-09,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 75,
+          "distinct_low_basins": 8,
+          "best_delta": 4.540197551250458e-09,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 106,
+          "distinct_low_basins": 18,
+          "best_delta": 4.540197551250458e-09,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 236,
+          "best_delta": 0.5716289737029001,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 129.15
+    },
+    {
+      "N": 900,
+      "true_global_best_before": 390084.7556201,
+      "best_energy": 390084.7556201025,
+      "delta_vs_true": 2.5029294192790985e-09,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 8.479225349598476e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 770,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 354,
+          "distinct_low_basins": 171,
+          "best_delta": 2.5029294192790985e-09,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 384,
+          "distinct_low_basins": 189,
+          "best_delta": 2.5029294192790985e-09,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 96,
+          "distinct_low_basins": 17,
+          "best_delta": 2.5029294192790985e-09,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 155,
+          "distinct_low_basins": 46,
+          "best_delta": 5.892588524147868e-05,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 103,
+          "distinct_low_basins": 14,
+          "best_delta": 2.5029294192790985e-09,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 302,
+          "distinct_low_basins": 133,
+          "best_delta": 2.5029294192790985e-09,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 113,
+          "distinct_low_basins": 12,
+          "best_delta": 2.5029294192790985e-09,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 93,
+          "distinct_low_basins": 16,
+          "best_delta": 2.5029294192790985e-09,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 171,
+          "best_delta": 0.5884799053310417,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 146.0
+    },
+    {
+      "N": 912,
+      "true_global_best_before": 400657.6165027,
+      "best_energy": 400657.61650271947,
+      "delta_vs_true": 1.9441358745098114e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 9.818816187382852e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 803,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 270,
+          "distinct_low_basins": 130,
+          "best_delta": 1.9441358745098114e-08,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 344,
+          "distinct_low_basins": 184,
+          "best_delta": 1.9441358745098114e-08,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 118,
+          "distinct_low_basins": 16,
+          "best_delta": 1.9441358745098114e-08,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 246,
+          "distinct_low_basins": 92,
+          "best_delta": 1.9441358745098114e-08,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 111,
+          "distinct_low_basins": 24,
+          "best_delta": 1.9441358745098114e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 300,
+          "distinct_low_basins": 143,
+          "best_delta": 1.9441358745098114e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 117,
+          "distinct_low_basins": 13,
+          "best_delta": 1.9441358745098114e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 94,
+          "distinct_low_basins": 15,
+          "best_delta": 1.9441358745098114e-08,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 185,
+          "best_delta": 0.40446106146555394,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 157.06
+    },
+    {
+      "N": 920,
+      "true_global_best_before": 407784.8388324,
+      "best_energy": 407784.8388323544,
+      "delta_vs_true": -4.557659849524498e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 9.775782206670164e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 749,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 333,
+          "distinct_low_basins": 174,
+          "best_delta": -4.557659849524498e-08,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 286,
+          "distinct_low_basins": 138,
+          "best_delta": -4.557659849524498e-08,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 96,
+          "distinct_low_basins": 10,
+          "best_delta": -4.563480615615845e-08,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 249,
+          "distinct_low_basins": 80,
+          "best_delta": 0.0004064157255925238,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 126,
+          "distinct_low_basins": 21,
+          "best_delta": -4.557659849524498e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 267,
+          "distinct_low_basins": 110,
+          "best_delta": -4.563480615615845e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 101,
+          "distinct_low_basins": 6,
+          "best_delta": -4.557659849524498e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 142,
+          "distinct_low_basins": 36,
+          "best_delta": -4.557659849524498e-08,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 173,
+          "best_delta": 0.563725360785611,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 149.86
+    },
+    {
+      "N": 932,
+      "true_global_best_before": 418594.23395,
+      "best_energy": 418594.2339499581,
+      "delta_vs_true": -4.190951585769653e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 9.64428796021184e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 749,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 325,
+          "distinct_low_basins": 159,
+          "best_delta": -4.190951585769653e-08,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 323,
+          "distinct_low_basins": 147,
+          "best_delta": -4.190951585769653e-08,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 95,
+          "distinct_low_basins": 17,
+          "best_delta": -4.190951585769653e-08,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 180,
+          "distinct_low_basins": 63,
+          "best_delta": -4.1851308196783066e-08,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 130,
+          "distinct_low_basins": 23,
+          "best_delta": -4.190951585769653e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 331,
+          "distinct_low_basins": 143,
+          "best_delta": -4.190951585769653e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 94,
+          "distinct_low_basins": 7,
+          "best_delta": -4.190951585769653e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 122,
+          "distinct_low_basins": 27,
+          "best_delta": -4.190951585769653e-08,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 448,
+          "distinct_low_basins": 162,
+          "best_delta": 0.5706928662257269,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 176.51
+    }
+  ],
+  "wave5_giants": [
+    {
+      "N": 1382,
+      "true_global_best_before": 926576.0908469,
+      "best_energy": 926576.0908468722,
+      "delta_vs_true": -2.782326191663742e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 6.999740996401439e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 312,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 197,
+          "distinct_low_basins": 49,
+          "best_delta": -2.782326191663742e-08,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 133,
+          "distinct_low_basins": 17,
+          "best_delta": 0.09364143887069076,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 230,
+          "distinct_low_basins": 40,
+          "best_delta": -2.782326191663742e-08,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 144,
+          "distinct_low_basins": 34,
+          "best_delta": -2.782326191663742e-08,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 124,
+          "distinct_low_basins": 25,
+          "best_delta": -2.782326191663742e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 205,
+          "distinct_low_basins": 54,
+          "best_delta": -2.782326191663742e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 84,
+          "distinct_low_basins": 1,
+          "best_delta": -2.782326191663742e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 227,
+          "distinct_low_basins": 65,
+          "best_delta": -2.782326191663742e-08,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 576,
+          "distinct_low_basins": 26,
+          "best_delta": 0.4284089267021045,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 385.8
+    },
+    {
+      "N": 2000,
+      "true_global_best_before": 1950575.5888846,
+      "best_energy": 1950575.5888845564,
+      "delta_vs_true": -4.353933036327362e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 9.140378870284502e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 103,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 122,
+          "distinct_low_basins": 12,
+          "best_delta": -4.377216100692749e-08,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 109,
+          "distinct_low_basins": 4,
+          "best_delta": 0.612769856583327,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 100,
+          "distinct_low_basins": 9,
+          "best_delta": -4.400499165058136e-08,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 163,
+          "distinct_low_basins": 20,
+          "best_delta": -4.377216100692749e-08,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 97,
+          "distinct_low_basins": 8,
+          "best_delta": -4.400499165058136e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 87,
+          "distinct_low_basins": 6,
+          "best_delta": -4.377216100692749e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 99,
+          "distinct_low_basins": 7,
+          "best_delta": -4.400499165058136e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 215,
+          "distinct_low_basins": 36,
+          "best_delta": -4.377216100692749e-08,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 288,
+          "distinct_low_basins": 0,
+          "best_delta": 1.8177611415740103,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 769.22
+    },
+    {
+      "N": 2500,
+      "true_global_best_before": 3055923.0723395,
+      "best_energy": 3055923.072339482,
+      "delta_vs_true": -1.7695128917694092e-08,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 9.222432200839222e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 200,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 78,
+          "distinct_low_basins": 13,
+          "best_delta": -1.7695128917694092e-08,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 76,
+          "distinct_low_basins": 5,
+          "best_delta": 0.06215680204331875,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 173,
+          "distinct_low_basins": 50,
+          "best_delta": -1.7695128917694092e-08,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 162,
+          "distinct_low_basins": 28,
+          "best_delta": 0.02595506701618433,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 148,
+          "distinct_low_basins": 35,
+          "best_delta": -1.7695128917694092e-08,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 80,
+          "distinct_low_basins": 5,
+          "best_delta": -1.7229467630386353e-08,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 77,
+          "distinct_low_basins": 5,
+          "best_delta": -1.816079020500183e-08,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 198,
+          "distinct_low_basins": 58,
+          "best_delta": 0.025955066550523043,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 288,
+          "distinct_low_basins": 0,
+          "best_delta": 2.0889803296886384,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 1165.74
+    },
+    {
+      "N": 2502,
+      "true_global_best_before": 3060842.1882866,
+      "best_energy": 3060842.188286606,
+      "delta_vs_true": 6.05359673500061e-09,
+      "beat_true_global_best": false,
+      "max_tangent_grad": 8.823980369379735e-12,
+      "winning_operator": "seed",
+      "unique_low_basins": 171,
+      "operator_telemetry": {
+        "builtin_hemi_slip": {
+          "calls": 122,
+          "distinct_low_basins": 13,
+          "best_delta": 5.587935447692871e-09,
+          "wins": 0
+        },
+        "ds2_chiral_stress_twin": {
+          "calls": 88,
+          "distinct_low_basins": 4,
+          "best_delta": 0.18572555156424642,
+          "wins": 0
+        },
+        "ds2_dislocation_glide_v2": {
+          "calls": 168,
+          "distinct_low_basins": 38,
+          "best_delta": 5.122274160385132e-09,
+          "wins": 0
+        },
+        "ds2_stochastic_stress_shearer": {
+          "calls": 119,
+          "distinct_low_basins": 21,
+          "best_delta": 0.030100373085588217,
+          "wins": 0
+        },
+        "ds2_stress_cap_glide": {
+          "calls": 89,
+          "distinct_low_basins": 8,
+          "best_delta": 5.122274160385132e-09,
+          "wins": 0
+        },
+        "ds_chiral_twin_inverter": {
+          "calls": 90,
+          "distinct_low_basins": 8,
+          "best_delta": 5.122274160385132e-09,
+          "wins": 0
+        },
+        "ds_rosette_nucleator": {
+          "calls": 83,
+          "distinct_low_basins": 5,
+          "best_delta": 5.122274160385132e-09,
+          "wins": 0
+        },
+        "ds_stress_geodesic_shearer": {
+          "calls": 233,
+          "distinct_low_basins": 73,
+          "best_delta": 0.009839960839599371,
+          "wins": 0
+        },
+        "stress_crossover": {
+          "calls": 288,
+          "distinct_low_basins": 0,
+          "best_delta": 2.5263761808164418,
+          "wins": 0
+        }
+      },
+      "elapsed_s": 1087.17
+    }
+  ]
+}
