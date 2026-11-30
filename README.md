@@ -57,7 +57,7 @@ All four configurations cleared the complete verification protocol archived in [
 3. **Independent summation**: `scipy.spatial.distance.pdist` + exactly rounded IEEE-754 `math.fsum` agrees with 50-digit `mpmath` to `< 5 × 10⁻¹¹`.
 4. **Analytic FP64 `2N × 2N` Riemannian Hessian** (with Weingarten curvature term `+(Vᵢ/2) Pᵢ`): `0` modes below `-10⁻⁹`, `3` rotational zero modes (`|λ₁..₃| < 10⁻¹¹`), strictly positive `λ₄ ∈ [+1.39, +4.04] ≫ 10⁻¹⁰‖H‖₂`, and `10/10` Voronoi histogram invariance under `10⁻⁹` Gaussian perturbations on `S²`.
 
-| File | N | 50-Digit Exact Energy (`mp.iv` mid) | SHA-256 | `|E_ang − E_pts|` |
+| File | N | 50-Digit Exact Energy (`mp.iv` mid) | SHA-256 | Angle–Points Diff |
 |:---|---:|---:|:---|---:|
 | [`cambridge_submission/thomson_N722_s1_points.dat`](cambridge_submission/thomson_N722_s1_points.dat) | 722 | `249926.08910770666288` | `564736428afeddd5efc79e26f816d10a9b9b3438bd9a1fb5a7d7977a3d14b472` | `2.54e-25` |
 | [`cambridge_submission/thomson_N722_s1_angles.dat`](cambridge_submission/thomson_N722_s1_angles.dat) | 722 | `249926.08910770666288` | `9d99b5cf6b2b4af4b80bb34b0b7acaee21a44a3d478c70835a3e9df1f6a58c56` | |
