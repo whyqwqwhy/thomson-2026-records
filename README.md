@@ -1,7 +1,11 @@
 # New Putative Global Minima for the Thomson Problem (s = 1) at N = 722, 743, 745, and 777
 
-**Author:** Hanyu Wang  
-**Release:** `v2.0` (November 30, 2026)  
+[![arXiv](https://img.shields.io/badge/arXiv-2612.09066-b31b1b.svg)](https://arxiv.org/abs/2612.09066)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24670645.svg)](https://doi.org/10.5281/zenodo.24670645)
+
+**Author:** Hanyu Wang ([ORCID 0009-0004-1815-0098](https://orcid.org/0009-0004-1815-0098))  
+**Preprint:** [arXiv:2612.09066 \[cond-mat.soft\]](https://arxiv.org/abs/2612.09066) · **Archive DOI:** [10.5281/zenodo.24670645](https://doi.org/10.5281/zenodo.24670645)  
+**Release:** `v2.0.1` (November 30, 2026)  
 **Benchmark Reference:** P. Amore & D. J. Wales, *"Efficient searches for low-energy structures in clusters with thousands of particles: Application to the Thomson problem,"* *J. Chem. Phys.* **165**, 164104 (2026) ([arXiv:2610.08122](https://arxiv.org/abs/2610.08122), [doi:10.1063/5.0355867](https://doi.org/10.1063/5.0355867)), and the [Cambridge Riesz Energy Database (`s = 1`, updated 2026-11-22; re-checked 2026-11-30)](https://www-wales.ch.cam.ac.uk/~wales/CCD/Thomson/site/s_1/index.html).  
 **Technical Note (7-page PDF):** [`paper/thomson_2026_note.pdf`](paper/thomson_2026_note.pdf) ([LaTeX source](paper/thomson_2026_note.tex))
 
@@ -97,6 +101,21 @@ No AI model is listed as an author. The human author (Hanyu Wang) directed all r
 - D. J. Wales, H. McKay, & E. L. Altschuler, *Phys. Rev. B* **79**, 224115 (2009).
 - D. Roshal, A. Myasnikova, & S. Rochal, *Phys. Lett. A* **379**, 372–376 (2015).
 - W. Deeter, *Best Known Minima for the Thomson Problem* (`N = 4..552`): `https://deetour.net/oppp/thomson/`.
+
+## Citation
+
+```bibtex
+@misc{wang2026thomson,
+  author        = {Hanyu Wang},
+  title         = {New Putative Global Minima for the Thomson Problem ($s=1$) at $N=722, 743, 745,$ and $777$ with Certified Energy Bounds via GPU Riemannian Optimization and LLM-Assisted Physical Operators},
+  year          = {2026},
+  eprint        = {2612.09066},
+  archivePrefix = {arXiv},
+  primaryClass  = {cond-mat.soft},
+  doi           = {10.5281/zenodo.24670645},
+  url           = {https://arxiv.org/abs/2612.09066}
+}
+```
 
 ## License
 MIT License — Copyright (c) 2026 Hanyu Wang.
